@@ -152,6 +152,14 @@ main { display: grid; grid-template-columns: clamp(200px, 18.5vw, 254px) minmax(
 .cv-copy, .news-copy, .skills-list { font-size: .9rem; }
 .cv-copy p, .news-copy p { margin-top: 3px; }
 .cv-org { color: var(--muted); }
+.awards-list { margin-top: 10px; }
+.awards-list > div { display: grid; grid-template-columns: 4ch minmax(0, 1fr); gap: clamp(16px, 3vw, 36px); padding-block: 14px; }
+.awards-list > div + div { border-top: 1px solid var(--rule); }
+.awards-list dt { padding-top: 2px; color: var(--muted); font-size: .9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.awards-list ul { list-style: none; margin: 0; padding: 0; }
+.awards-list li { color: var(--ink); font: 500 1.08rem/1.4 var(--serif); }
+.awards-list li + li { margin-top: 10px; }
+.award-source { display: block; margin-top: 1px; color: var(--muted); font: .83rem/1.5 var(--sans); }
 .news-media { width: fit-content; max-width: 180px; justify-self: end; }
 .news-media img { width: 100%; height: auto; }
 .skills-list > div { display: grid; grid-template-columns: 117px 1fr; gap: 20px; padding: 10px 0; }
