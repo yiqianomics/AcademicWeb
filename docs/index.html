@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" id="theme-color-meta" content="#f6f5ee" />
+    <meta name="theme-color" id="theme-color-meta" content="#fcfbf6" />
     <meta
       name="description"
       content="Yiqian Zhang, Ph.D. student in Biostatistics at The Ohio State University, developing statistical and computational methods for compositional, zero-heavy microbiome data and diversity analysis."
@@ -29,7 +29,7 @@
         root.dataset.theme = resolvedTheme;
         root.dataset.themePreference = preference;
         root.style.colorScheme = resolvedTheme;
-        document.getElementById("theme-color-meta")?.setAttribute("content", resolvedTheme === "dark" ? "#192723" : "#f6f5ee");
+        document.getElementById("theme-color-meta")?.setAttribute("content", resolvedTheme === "dark" ? "#10212a" : "#fcfbf6");
       })();
     </script>
     <link rel="stylesheet" href="personal-assets/home.css" />
@@ -39,8 +39,19 @@
 
     <header class="site-nav" id="site-nav">
       <div class="nav-inner">
-        <a class="brand" href="#main" aria-label="Yiqian Zhang, home"><span class="monogram" aria-hidden="true">yz</span> Yiqian Zhang</a>
+        <a class="brand" href="#main" aria-label="Yiqian Zhang, home">
+          <svg viewBox="0 0 78 48" fill="currentColor" aria-hidden="true">
+            <path d="M2 7h18l-.4 1.7c-3.8.2-4.8.8-4.1 3.2l4.6 14.6 11.1-13.7c2.3-2.9 1.2-3.8-2.8-4.1l.4-1.7H42l-.4 1.7c-2.4.5-4.4 1.7-6.8 4.6L21 30.1l-1.8 6.7c-.7 2.6.4 3.2 5.4 3.5L24 42H4.1l.5-1.7c4.7-.3 5.8-1 6.5-3.5l2.3-8.4-5.9-16.7C6.7 9.6 5.4 9 1.6 8.7Z"/>
+            <path d="M45.5 7h26l-.2 1.5-31 31.1h11.4c5 0 7.6-2 11.4-9.5h1.8L61.2 42H30.1l.2-1.6 31-31h-8.5c-5.2 0-7.2 1.4-11.5 8.4h-1.8Z"/>
+            <circle cx="72.3" cy="38.5" r="4.1" fill="var(--accent)"/>
+          </svg>
+        </a>
         <div class="nav-actions">
+          <button class="menu-button" id="menu-button" type="button" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
           <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
             <a href="#research">Research</a>
             <a href="#publications">Publications</a>
@@ -67,66 +78,76 @@
             </button>
             <span class="sr-only" id="theme-status" role="status" aria-live="polite" aria-atomic="true"></span>
           </div>
-          <button class="menu-button" id="menu-button" type="button" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
         </div>
       </div>
     </header>
 
     <main id="main">
-      <aside class="profile" id="hero" aria-labelledby="profile-name">
-        <div class="profile-inner">
-          <div class="profile-heading">
-            <img class="portrait" src="personal-assets/headshot.jpg" width="800" height="800" alt="Yiqian Zhang" fetchpriority="high" />
-            <div>
-              <h1 id="profile-name">Yiqian Zhang</h1>
-              <p class="role">Ph.D. Student in Biostatistics</p>
-              <p class="university">The Ohio State University</p>
+      <section class="intro" id="research" aria-labelledby="profile-name">
+        <div class="intro-inner" id="hero">
+          <div class="intro-copy">
+            <div class="identity">
+              <img class="portrait" src="personal-assets/headshot.jpg" width="800" height="800" alt="Yiqian Zhang" fetchpriority="high" />
+              <div>
+                <h1 id="profile-name">Yiqian Zhang</h1>
+                <p class="role">Ph.D. Student in Biostatistics</p>
+                <p class="university">The Ohio State University</p>
+              </div>
+            </div>
+            <div class="research-copy">
+              <h2 class="sr-only" id="research-heading">Statistical methods for microbiome data</h2>
+              <p>My research connects compositional data analysis with microbial ecology. I study how to represent microbial abundances when many counts are zero and how to measure diversity within and between communities. I’m particularly interested in the geometry of these measures and in how evolutionary relationships among microbes can inform comparisons across samples.</p>
+            </div>
+            <div class="contact">
+              <address>
+                <a href="mailto:zhang.16383@osu.edu">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+                  zhang.16383@osu.edu
+                </a>
+                <a href="tel:+12172001608">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 2.8h3.3c.6 0 1.1.4 1.3 1l1.1 4c.2.5 0 1.1-.4 1.5L8 11a15.4 15.4 0 0 0 5 5l1.7-1.9c.4-.4 1-.6 1.5-.4l4 1.1c.6.2 1 .7 1 1.3v3.3c0 1.1-.9 2-2 1.9A18.3 18.3 0 0 1 2.7 4.8c-.1-1.1.8-2 1.9-2Z"/></svg>
+                  +1 (217) 200-1608
+                </a>
+                <span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+                  Cockins Hall 332, Columbus, OH
+                </span>
+              </address>
+              <nav class="profile-links" aria-label="Academic and social profiles">
+                <a href="https://scholar.google.com/citations?user=681-YaUAAAAJ&amp;hl=en">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m0 9 12-8 12 8-5 3.4a8 8 0 0 0-14 0Z"/><circle cx="12" cy="16.4" r="6.6"/></svg>
+                  Google Scholar
+                </a>
+                <a href="https://orcid.org/0009-0004-0296-912X">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 1 0 0-24ZM7.4 4.8a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 1 0 0-2.2ZM6.6 8.2h1.6v10.1H6.6Zm4 0h3.6a5.05 5.05 0 1 1 0 10.1h-3.6Zm1.6 1.4V17h1.9a3.7 3.7 0 1 0 0-7.4Z"/></svg>
+                  ORCID
+                </a>
+                <a href="https://www.linkedin.com/in/yiqianzhang1004/">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm3.3 3A1.9 1.9 0 1 0 6.3 7.8 1.9 1.9 0 0 0 6.3 4ZM4.7 9.4h3.2V20H4.7Zm5.4 0h3.1v1.4a3.5 3.5 0 0 1 3.2-1.7c3.4 0 4 2.2 4 5.1V20h-3.3v-5.2c0-1.2 0-2.9-1.8-2.9s-1.9 1.4-1.9 2.8V20h-3.3Z"/></svg>
+                  LinkedIn
+                </a>
+                <a href="https://x.com/zhang_yiqian_" aria-label="X">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2 2h6.3l5.2 7 6-7h2.3l-7.3 8.4L22 22h-6.3l-5.6-7.9L3.3 22H1l8.1-9.4Zm3.2 1.7 11.4 16.6h2.3L7.4 3.7Z"/></svg>
+                </a>
+              </nav>
             </div>
           </div>
-          <address>
-            <p>Cockins Hall 332<span class="address-separator">, </span><br />Columbus, OH</p>
-            <a href="mailto:zhang.16383@osu.edu">zhang.16383@osu.edu</a>
-            <a href="tel:+12172001608">+1 (217) 200-1608</a>
-          </address>
-          <nav class="profile-links" aria-label="Academic and social profiles">
-            <a href="https://scholar.google.com/citations?user=681-YaUAAAAJ&amp;hl=en">Google Scholar</a>
-            <a href="https://orcid.org/0009-0004-0296-912X">ORCID</a>
-            <a href="https://www.linkedin.com/in/yiqianzhang1004/">LinkedIn</a>
-            <a href="https://x.com/zhang_yiqian_">X</a>
-          </nav>
+          <img class="research-sketch" src="personal-assets/research-notebook.png" width="1510" height="1041" alt="" />
         </div>
-      </aside>
+      </section>
 
       <div class="scholar-content">
-        <section class="research-intro" id="research" aria-labelledby="research-heading">
-          <div class="research-copy">
-            <p class="eyebrow">Research</p>
-            <h2 id="research-heading">Statistical methods for microbiome data</h2>
-            <p>My research connects compositional data analysis with microbial ecology. I study how to represent microbial abundances when many counts are zero and how to measure diversity within and between communities. I’m particularly interested in the geometry of these measures and in how evolutionary relationships among microbes can inform comparisons across samples.</p>
-          </div>
-          <figure class="simplex-plate">
-            <figcaption>Inverse Simpson diversity</figcaption>
-            <img src="personal-assets/diversity-simplex.svg" width="258" height="170" alt="Three-taxon composition diagram. Diversity rises from 1 at each corner to 3 at the center, where all three taxa are equally abundant." />
-            <div class="plate-scale" aria-hidden="true"><span>1</span><i></i><span>3</span></div>
-            <p class="plate-note">Diversity peaks when all three taxa are equally abundant.</p>
-          </figure>
-        </section>
-
-        <section class="section" id="publications">
+        <section class="section" id="publications" aria-labelledby="publications-heading">
           <div class="section-header">
-            <h2>Publications</h2>
-          </div>
-          <div class="publication-toolbar" id="publication-toolbar" hidden>
-            <div class="publication-filters" role="group" aria-label="Filter publications by primary topic">
-              <button class="publication-filter" type="button" data-publication-filter="all" aria-pressed="true">All</button>
-              <button class="publication-filter" type="button" data-publication-filter="microbiome" aria-pressed="false">Microbiome</button>
-              <button class="publication-filter" type="button" data-publication-filter="diversity-analysis" aria-pressed="false">Diversity Analysis</button>
+            <h2 id="publications-heading">Publications</h2>
+            <div class="publication-toolbar" id="publication-toolbar" hidden>
+              <div class="publication-filters" role="group" aria-label="Filter publications by primary topic">
+                <button class="publication-filter" type="button" data-publication-filter="all" aria-pressed="true">All</button>
+                <button class="publication-filter" type="button" data-publication-filter="microbiome" aria-pressed="false">Microbiome</button>
+                <button class="publication-filter" type="button" data-publication-filter="diversity-analysis" aria-pressed="false">Diversity Analysis</button>
+              </div>
+              <span class="sr-only" id="publication-count" aria-live="polite">Showing 5 of 5 publications</span>
             </div>
-            <span class="publication-count" id="publication-count" aria-live="polite">Showing 5 of 5 publications</span>
           </div>
           <ol class="publication-list">
             <li class="publication" id="paper-koinetic" data-topic="microbiome">
@@ -344,19 +365,54 @@
       const menuButton = document.getElementById("menu-button");
       const navLinks = document.getElementById("nav-links");
 
-      menuButton.addEventListener("click", () => {
-        const open = siteNav.classList.toggle("open");
+      function setMenu(open) {
+        siteNav.classList.toggle("open", open);
         menuButton.setAttribute("aria-expanded", String(open));
         menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-      });
+      }
 
-      navLinks.addEventListener("click", (event) => {
-        if (event.target.tagName === "A") {
-          siteNav.classList.remove("open");
-          menuButton.setAttribute("aria-expanded", "false");
-          menuButton.setAttribute("aria-label", "Open menu");
+      menuButton.addEventListener("click", () => setMenu(!siteNav.classList.contains("open")));
+      document.addEventListener("click", (event) => {
+        if (!menuButton.contains(event.target) && siteNav.classList.contains("open")) setMenu(false);
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && siteNav.classList.contains("open")) {
+          setMenu(false);
+          menuButton.focus();
         }
       });
+      siteNav.addEventListener("focusout", (event) => {
+        if (event.relatedTarget && !siteNav.contains(event.relatedTarget)) setMenu(false);
+      });
+
+      const sections = Array.from(navLinks.querySelectorAll("a"), (link) => ({
+        link,
+        section: document.querySelector(link.hash)
+      })).reverse();
+      let currentLink;
+
+      function highlightSection() {
+        const threshold = siteNav.offsetHeight + 48;
+        const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+        let selected;
+        if (atEnd) {
+          // Short final sections can share the same scroll position.
+          selected = sections.find(({ link, section }) =>
+            link.hash === location.hash && section.getBoundingClientRect().top >= 0
+          ) || sections[0];
+        } else {
+          selected = sections.find(({ section }) => section.getBoundingClientRect().top <= threshold);
+        }
+        if (!selected || selected.link === currentLink) return;
+        currentLink?.removeAttribute("aria-current");
+        currentLink = selected.link;
+        currentLink.setAttribute("aria-current", "location");
+      }
+
+      highlightSection();
+      window.addEventListener("scroll", highlightSection, { passive: true });
+      window.addEventListener("resize", highlightSection);
+      window.addEventListener("hashchange", highlightSection);
 
       const publicationToolbar = document.getElementById("publication-toolbar");
       const publicationCount = document.getElementById("publication-count");
@@ -424,7 +480,7 @@
           themeToggle.setAttribute("aria-pressed", String(resolvedTheme === "dark"));
           const switchLabel = resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode";
           themeToggle.title = preference === "system" ? `Following system appearance · ${switchLabel}` : switchLabel;
-          themeColorMeta?.setAttribute("content", resolvedTheme === "dark" ? "#192723" : "#f6f5ee");
+          themeColorMeta?.setAttribute("content", resolvedTheme === "dark" ? "#10212a" : "#fcfbf6");
 
           if (persist) {
             try {
