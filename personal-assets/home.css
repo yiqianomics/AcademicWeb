@@ -149,11 +149,13 @@ address svg {
 .research-sketch { width: 100%; max-width: 420px; justify-self: center; opacity: .86; }
 :root[data-theme="dark"] .research-sketch { filter: invert(1); opacity: .9; }
 
-/* Bibliography */
+/* Academic record */
 .scholar-content { padding-bottom: 28px; }
 .section { padding-block: 42px; }
+.section + .section { border-top: 1px solid var(--rule); }
+.section-header { margin-bottom: 19px; }
 .section-header h2 { font-size: clamp(1.96rem, 2.5vw, 2.32rem); letter-spacing: -.032em; }
-#publications .section-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 19px; }
+#publications .section-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .publication-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; padding-left: 13px; }
 .publication-filter { position: relative; color: var(--muted); font-size: .9rem; font-weight: 600; padding-block: 7px; }
 .publication-filter[aria-pressed="true"] { color: var(--link); }
@@ -162,39 +164,19 @@ address svg {
   height: 7px; width: 7px; background: var(--accent); border-radius: 50%;
 }
 .publication-filter:hover { color: var(--link); }
-.publication-list, .awards-list {
-  display: grid; row-gap: 3px; margin: 0; padding-inline-start: 1.75em;
+.section > ol, .skills-list {
+  display: grid; row-gap: 3px; margin: 0;
   font: 1.06rem/1.35 Georgia, "Times New Roman", serif;
 }
-.publication, .awards-list li { padding-inline-start: .4em; overflow-wrap: break-word; text-wrap: pretty; }
-.publication::marker, .awards-list li::marker { color: var(--muted); font: 500 .84rem var(--sans); font-variant-numeric: tabular-nums; }
-.publication strong { color: var(--ink); }
-
-/* Academic record */
-.section + .section {
-  display: grid; grid-template-columns: 25% minmax(0, 1fr); gap: 3%;
-  align-items: start; border-top: 1px solid var(--rule);
-}
-.section + .section .section-header { position: sticky; top: calc(var(--bar-height) + 30px); }
-.cv-row { display: flex; align-items: baseline; gap: 24px; justify-content: space-between; }
-.cv-row + .cv-row {
-  margin-top: 19px; padding-top: 19px; border-top: 1px solid var(--faint-rule);
-}
-.cv-date {
-  order: 1; flex-shrink: 0; text-align: right;
-  font-size: .87rem; color: var(--muted); font-variant-numeric: tabular-nums;
-}
-.cv-date span { display: block; }
-.cv-copy, .skills-list { font-size: .965rem; }
-.cv-copy h3 { font: 550 1.14rem/1.35 var(--sans); letter-spacing: -.015em; }
-.cv-copy p { margin-top: 4px; }
-.cv-org, #teaching .cv-copy p { color: var(--muted); }
+.section > ol { padding-inline-start: 1.75em; }
+.section > ol > li { padding-inline-start: .4em; overflow-wrap: break-word; text-wrap: pretty; }
+.section > ol > li::marker { color: var(--muted); font: 500 .84rem var(--sans); font-variant-numeric: tabular-nums; }
+.publication strong, .skills-list dt { color: var(--ink); }
+.cv-list .period { display: inline-block; max-width: 100%; }
+#teaching li { text-wrap: balance; }
 .student-resource-link { font-weight: 600; }
-#awards { display: block; }
-#awards .section-header { position: static; margin-bottom: 19px; }
-.skills-list > div { display: grid; grid-template-columns: 174px minmax(0,1fr); gap: 24px; }
-.skills-list > div + div { margin-top: 12px; }
-.skills-list dt { font-weight: 600; color: var(--ink); }
+.skills-list > div { display: grid; grid-template-columns: 12em minmax(0,1fr); gap: 16px; }
+.skills-list dt { font-weight: 600; }
 footer {
   color: var(--muted); border-top: 1px solid var(--rule);
   background: linear-gradient(115deg, var(--sky), transparent 48%, var(--sun) 145%);
@@ -204,7 +186,6 @@ footer {
 @media (max-width: 1150px) {
   .intro-inner { grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); }
   address { gap: 6px 16px; }
-  .section + .section { grid-template-columns: 23% minmax(0,1fr); }
 }
 @media (max-width: 970px) {
   :root { --gutter: 5vw; --bar-height: 66px; }
@@ -216,10 +197,6 @@ footer {
   .contact, .research-copy { grid-column: 1 / -1; }
   .intro::before { mask-image: radial-gradient(ellipse 60% 72% at 90% 16%, black, transparent); }
   .research-copy { font-size: 1rem; margin: 6px 0 0; }
-  .cv-row { gap: 16px; }
-  .cv-date { font-size: .79rem; }
-  .section + .section { display: block; }
-  .section + .section .section-header { position: static; margin-bottom: 24px; }
 }
 @media (max-width: 800px) {
   :root { --bar-height: 60px; }
@@ -271,17 +248,14 @@ footer {
   #publications .section-header { display: block; margin-bottom: 10px; }
   .publication-filters { gap: 22px; margin-top: 8px; }
   .publication-filter { font-size: .85rem; }
-  .publication-list, .awards-list { font-size: 1rem; padding-inline-start: 1.3em; }
-  .publication, .awards-list li { padding-inline-start: .1em; }
+  .section > ol, .skills-list { font-size: 1rem; }
+  .section > ol { padding-inline-start: 1.3em; }
+  .section > ol > li { padding-inline-start: .1em; }
   .section { padding-block: 27px; }
   .section-header h2 { font-size: 1.8rem; }
-  .section + .section .section-header { margin-bottom: 18px; }
-  .cv-row { display: block; }
-  .cv-copy h3 { font-size: 1.06rem; }
-  .cv-date { margin-bottom: 4px; text-align: left; font-size: .84rem; }
-  .cv-date span { display: inline; }
-  .cv-copy, .skills-list { font-size: .93rem; }
   .skills-list > div { display: block; }
+  .skills-list dt, .skills-list dd { display: inline; }
+  .skills-list dt { margin-right: .4em; }
   .footer-inner { font-size: .81rem; }
 }
 @media (max-width: 375px) {
@@ -302,10 +276,10 @@ footer {
   }
   .site-nav, footer, .skip-link, .publication-toolbar, .research-sketch, .intro::before { display: none; }
   .intro { background: none; }
-  .intro-inner, .section + .section { display: block; }
-  .section + .section .section-header { position: static; margin-bottom: 16px; }
+  .intro-inner { display: block; }
+  .section-header { margin-bottom: 16px; }
   .portrait { width: 84px; }
   .intro-inner, .section { padding-block: 18px; }
-  .publication, .cv-row, .awards-list li { break-inside: avoid; }
+  .section > ol > li, .skills-list > div { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
 }
