@@ -162,12 +162,12 @@ address svg {
   height: 7px; width: 7px; background: var(--accent); border-radius: 50%;
 }
 .publication-filter:hover { color: var(--link); }
-.publication-list {
+.publication-list, .awards-list {
   display: grid; row-gap: 3px; margin: 0; padding-inline-start: 1.75em;
   font: 1.06rem/1.35 Georgia, "Times New Roman", serif;
 }
-.publication { padding-inline-start: .4em; overflow-wrap: break-word; text-wrap: pretty; }
-.publication::marker { color: var(--muted); font: 500 .84rem var(--sans); font-variant-numeric: tabular-nums; }
+.publication, .awards-list li { padding-inline-start: .4em; overflow-wrap: break-word; text-wrap: pretty; }
+.publication::marker, .awards-list li::marker { color: var(--muted); font: 500 .84rem var(--sans); font-variant-numeric: tabular-nums; }
 .publication strong { color: var(--ink); }
 
 /* Academic record */
@@ -177,23 +177,21 @@ address svg {
 }
 .section + .section .section-header { position: sticky; top: calc(var(--bar-height) + 30px); }
 .cv-row { display: flex; align-items: baseline; gap: 24px; justify-content: space-between; }
-.cv-row + .cv-row, .awards-list > div + div {
+.cv-row + .cv-row {
   margin-top: 19px; padding-top: 19px; border-top: 1px solid var(--faint-rule);
 }
-.cv-date, .awards-list dt { font-size: .87rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.cv-date { order: 1; flex-shrink: 0; text-align: right; }
+.cv-date {
+  order: 1; flex-shrink: 0; text-align: right;
+  font-size: .87rem; color: var(--muted); font-variant-numeric: tabular-nums;
+}
 .cv-date span { display: block; }
 .cv-copy, .skills-list { font-size: .965rem; }
 .cv-copy h3 { font: 550 1.14rem/1.35 var(--sans); letter-spacing: -.015em; }
 .cv-copy p { margin-top: 4px; }
-.cv-org, #teaching .cv-copy p, .award-source { color: var(--muted); }
+.cv-org, #teaching .cv-copy p { color: var(--muted); }
 .student-resource-link { font-weight: 600; }
-.awards-list > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: baseline; }
-.awards-list dt { order: 1; }
-.awards-list ul { list-style: none; margin: 0; padding: 0; }
-.awards-list li { color: var(--ink); font-size: 1.05rem; font-weight: 550; line-height: 1.45; }
-.awards-list li + li { margin-top: 13px; }
-.award-source { display: block; margin-top: 2px; font-size: .92rem; font-weight: 400; }
+#awards { display: block; }
+#awards .section-header { position: static; margin-bottom: 19px; }
 .skills-list > div { display: grid; grid-template-columns: 174px minmax(0,1fr); gap: 24px; }
 .skills-list > div + div { margin-top: 12px; }
 .skills-list dt { font-weight: 600; color: var(--ink); }
@@ -273,8 +271,8 @@ footer {
   #publications .section-header { display: block; margin-bottom: 10px; }
   .publication-filters { gap: 22px; margin-top: 8px; }
   .publication-filter { font-size: .85rem; }
-  .publication-list { font-size: 1rem; padding-inline-start: 1.3em; }
-  .publication { padding-inline-start: .1em; }
+  .publication-list, .awards-list { font-size: 1rem; padding-inline-start: 1.3em; }
+  .publication, .awards-list li { padding-inline-start: .1em; }
   .section { padding-block: 27px; }
   .section-header h2 { font-size: 1.8rem; }
   .section + .section .section-header { margin-bottom: 18px; }
@@ -283,9 +281,6 @@ footer {
   .cv-date { margin-bottom: 4px; text-align: left; font-size: .84rem; }
   .cv-date span { display: inline; }
   .cv-copy, .skills-list { font-size: .93rem; }
-  .awards-list > div { grid-template-columns: 1fr; gap: 8px; }
-  .awards-list dt { order: 0; }
-  .awards-list li { font-size: 1rem; }
   .skills-list > div { display: block; }
   .footer-inner { font-size: .81rem; }
 }
