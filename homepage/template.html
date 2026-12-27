@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=G-2WGW0LG3YE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" id="theme-color-meta" content="#000000" />
+    <meta
+      name="description"
+      content="Yiqian Zhang, Ph.D. student in Biostatistics at The Ohio State University, developing statistical and computational methods for compositional, zero-heavy microbiome data and diversity analysis."
+    />
+    <title>Yiqian Zhang | Biostatistics Ph.D. Student</title>
+    <script>
+      // Only a directory visit starts the intro. Section URLs and the
+      // explicit index.html destination of Enter Homepage go straight in.
+      if (location.pathname.endsWith("/") && !location.hash) {
+        location.replace("./intro/" + location.search);
+      }
+    </script>
+    <link rel="preload" href="personal-assets/hedvig.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        try {
+          if (localStorage.getItem("yiqian-theme-override") === "light") {
+            root.dataset.theme = "light";
+            document.getElementById("theme-color-meta").content = "#f7f5ed";
+          }
+        } catch (_) { /* Theme switching still works for this visit. */ }
+        if (location.hash === "#from-intro") {
+          history.replaceState(history.state, "", location.href.split("#")[0]);
+          if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            root.classList.add("from-intro");
+            const passage = document.createElement("script");
+            passage.src = "intro/passage.js";
+            passage.setAttribute("blocking", "render");
+            document.head.append(passage);
+          }
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="personal-assets/home.css" />
+    <script defer src="personal-assets/home.js"></script>
+    <script defer src="intro/fuzzy.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <main id="main">
+      <!--
+      From Uiverse.io by WhiteNervosa - https://uiverse.io/WhiteNervosa/wicked-deer-90
+      MIT License, Copyright (c) WhiteNervosa (WhiteNervosa)
+      -->
+      <!-- landing -->
+
+      <div class="scholar-content">
+        <section class="section" id="publications" aria-labelledby="publications-heading">
+          <div class="section-header">
+            <h2 id="publications-heading">Publications</h2>
+            <div class="publication-toolbar" id="publication-toolbar" hidden>
+              <div class="publication-filters" role="group" aria-label="Filter publications by primary topic">
+                <button class="publication-filter" type="button" data-publication-filter="all" aria-pressed="true">All</button>
+                <button class="publication-filter" type="button" data-publication-filter="microbiome" aria-pressed="false">Microbiome</button>
+                <button class="publication-filter" type="button" data-publication-filter="diversity-analysis" aria-pressed="false">Diversity Analysis</button>
+              </div>
+              <span class="sr-only" id="publication-count" aria-live="polite">Showing 5 of 5 publications</span>
+            </div>
+          </div>
+          <ol class="publication-list">
+            <li class="publication" id="paper-koinetic" data-topic="microbiome">
+              Z. Zhu, <strong>Y. Zhang</strong>, R. Liu, Y. Duan, W. Li, Z. Huang, X. Chen, and L. Zhang (2026).
+              <a href="https://doi.org/10.1093/bib/bbag632" target="_blank" rel="noopener noreferrer">Koinetic: a graph-based distance as a new ecological metric for microbial community differential analysis</a>.
+              <em>Briefings in Bioinformatics</em>, 27(6), bbag632.
+            </li>
+            <li class="publication" id="paper-deshape" data-topic="diversity-analysis">
+              Z. Zhu, <strong>Y. Zhang</strong>, S. Lin, and L. Zhang (2026).
+              <a href="https://doi.org/10.1093/bioadv/vbag329" target="_blank" rel="noopener noreferrer">DeSHAPE-&alpha;: deconvolution of quantile structures of heterogeneity, asymmetry, and pattern to advance microbial &alpha;-diversity analysis</a>.
+              <em>Bioinformatics Advances</em>, 6(1), vbag329.
+            </li>
+            <li class="publication" id="paper-closed-simplex" data-topic="diversity-analysis">
+              <strong>Y. Zhang</strong> and Z. Zhu (2026).
+              <a href="https://www.biorxiv.org/content/10.64898/2026.09.02.748976v1" target="_blank" rel="noopener noreferrer">Rebuilding microbiome diversity theory on the closed simplex</a>.
+              <em>bioRxiv</em> preprint. Under review at <em>npj Biofilms and Microbiomes</em>.
+            </li>
+            <li class="publication" id="paper-beta-diversity" data-topic="diversity-analysis">
+              Z. Zhu, <strong>Y. Zhang</strong>, W. Li, M. Greenacre, S. Saha, Y. Shi, and L. Zhang (2026).
+              <a href="https://doi.org/10.1007/s44199-025-00154-7" target="_blank" rel="noopener noreferrer">Mathematical Foundations of Beta Diversity: Why Common Metrics Fail in Microbiome Analysis</a>.
+              <em>Journal of Statistical Theory and Applications</em>, 25, Article 9.
+            </li>
+            <li class="publication" id="paper-compositional-data" data-topic="microbiome">
+              <strong>Y. Zhang</strong>, J. Schluter, L. Zhang, X. Cao, R. R. Jenq, H. Feng, J. Haines, and L. Zhang (2024).
+              <a href="https://doi.org/10.1016/j.csbj.2024.11.003" target="_blank" rel="noopener noreferrer">Review and Revamp of Compositional Data Transformation: A New Framework Combining Proportion Conversion and Contrast Transformation</a>.
+              <em>Computational and Structural Biotechnology Journal</em>, 23, 4088&ndash;4107.
+            </li>
+          </ol>
+        </section>
+
+        <section class="section" id="education" aria-labelledby="education-heading">
+          <div class="section-header"><h2 id="education-heading">Education</h2></div>
+          <ol class="cv-list">
+            <li>
+              Ph.D. in Biostatistics <span class="period">(Aug 2025–May 2030, expected),</span>
+              The Ohio State University, Columbus,&nbsp;OH.
+            </li>
+            <li>
+              B.S. in Statistics and Mathematics <span class="period">(Sep 2021–May 2025),</span>
+              University of Illinois Urbana-Champaign, Urbana,&nbsp;IL.
+              Double major with a concentration in applied mathematics. GPA 3.91/4.00.
+              Highest Distinction in Statistics and High Distinction in Mathematics.
+              Dean’s List (Spring 2022, Spring 2023, Spring 2024, Fall 2024).
+            </li>
+          </ol>
+        </section>
+
+        <section class="section" id="awards" aria-labelledby="awards-heading">
+          <div class="section-header"><h2 id="awards-heading">Honors &amp; Awards</h2></div>
+          <ol class="awards-list">
+            <li>
+              <a href="https://www.enar.org/enar-distinguished-student-paper-awards">Distinguished Student Paper Award</a>&nbsp;(<time datetime="2027">2027</time>),
+              Eastern North American Region Spring Meeting, International Biometric Society, Boston,&nbsp;MA.
+            </li>
+            <li>
+              <a href="https://cph.osu.edu/news/announcements/phd-students-recognized-joint-biostatistics-symposium">Student Poster Presentation Award, Third Prize</a>&nbsp;(<time datetime="2026">2026</time>),
+              Joint Biostatistics Symposium, Columbus,&nbsp;OH.
+            </li>
+            <li>
+              <a href="https://stat.osu.edu/news/congratulations-2026-enar-ohio-state-student-winners">Regional Advisory Board Poster Competition Award</a>&nbsp;(<time datetime="2026">2026</time>),
+              Eastern North American Region Spring Meeting, International Biometric Society, Indianapolis,&nbsp;IN.
+            </li>
+            <li>Gary G. Koch and Family Graduate Student Travel Award&nbsp;(<time datetime="2026">2026</time>), The Ohio State University.</li>
+            <li>University Fellowship&nbsp;(<time datetime="2025">2025</time>), The Ohio State University.</li>
+            <li>ENGIE-Axium Incentive Recruitment Scholarship Award&nbsp;(<time datetime="2025">2025</time>), The Ohio State University.</li>
+            <li>
+              <a href="https://math.illinois.edu/system/files/2023-08/SU2023_Math%20Times_Digital%20Edition_v2.pdf#page=12">Hoover Mathematical Scholar Award</a>&nbsp;(<time datetime="2023">2023</time>),
+              Illinois Geometry Lab, University of Illinois Urbana-Champaign.
+            </li>
+          </ol>
+        </section>
+
+        <section class="section" id="teaching" aria-labelledby="teaching-heading">
+          <div class="section-header"><h2 id="teaching-heading">Teaching</h2></div>
+          <ol class="cv-list">
+            <li>
+              PUBHBIO&nbsp;6270 · <em>Introduction to SAS for Public Health Students</em> <span class="period">(Aug 2026–Present),</span>
+              Teaching Assistant, The Ohio State University, Columbus,&nbsp;OH.
+            </li>
+            <li>
+              STAT&nbsp;431 · <em>Applied Bayesian Analysis</em> <span class="period">(Jan–May 2025),</span>
+              Teaching Assistant, University of Illinois Urbana-Champaign, Urbana,&nbsp;IL.
+            </li>
+            <li>
+              STAT&nbsp;425 · <em>Statistical Modeling I</em> <span class="period">(Aug 2024–May 2025),</span>
+              Teaching Assistant, University of Illinois Urbana-Champaign, Urbana,&nbsp;IL.
+            </li>
+            <li>
+              STAT&nbsp;385 · <em>Statistics Programming Methods</em> <span class="period">(Aug–Dec 2024),</span>
+              Teaching Assistant, University of Illinois Urbana-Champaign, Urbana,&nbsp;IL.
+            </li>
+            <li>
+              MATH&nbsp;112 · <em>College Algebra</em> <span class="period">(Aug 2023–May 2025),</span>
+              Teaching Assistant, University of Illinois Urbana-Champaign, Urbana,&nbsp;IL.
+            </li>
+            <li>
+              MATH&nbsp;220&nbsp;·&nbsp;<em>Calculus</em> and MATH&nbsp;221&nbsp;·&nbsp;<em>Calculus&nbsp;I</em> <span class="period">(Aug–Dec 2023),</span>
+              Tutor, University of Illinois Urbana-Champaign, Urbana,&nbsp;IL.
+            </li>
+          </ol>
+        </section>
+
+        <section class="section" id="service" aria-labelledby="service-heading">
+          <div class="section-header"><h2 id="service-heading">Service</h2></div>
+          <ol class="cv-list">
+            <li>
+              Undergraduate Research Mentor <span class="period">(Aug 2026–Present),</span>
+              <a href="https://math.osu.edu/cycle" target="_blank" rel="noopener noreferrer">Cycle (MATH&nbsp;1193)</a>,
+              Department of Mathematics, The Ohio State University, Columbus,&nbsp;OH.
+              <a class="student-resource-link" href="Cycle2026/">For students · Cycle 2026 tutorials&nbsp;<span aria-hidden="true">→</span></a>
+            </li>
+            <li>
+              Treasurer <span class="period">(Aug 2025–Aug 2026),</span>
+              Statistics and Biostatistics Graduate Student Association, The Ohio State University, Columbus,&nbsp;OH.
+              Managed reimbursements and event budgets, served as banking liaison, and coordinated student programs.
+            </li>
+            <li>
+              Peer Reviewer <span class="period">(2024–Present),</span> <em>Heliyon</em> (Cell Press).
+              Completed 11 manuscript reviews in biostatistics and microbiome methods.
+            </li>
+          </ol>
+        </section>
+
+        <section class="section" id="skills" aria-labelledby="skills-heading">
+          <div class="section-header"><h2 id="skills-heading">Skills</h2></div>
+          <dl class="skills-list">
+            <div>
+              <dt>Statistical computing</dt>
+              <dd>R, Python, SAS, SQL, Java, C++, Tableau, Git, Docker, MongoDB, HPC, LaTeX</dd>
+            </div>
+            <div>
+              <dt>Microbiome tools</dt>
+              <dd>DESeq2, Kraken&nbsp;2, QIIME&nbsp;2</dd>
+            </div>
+            <div>
+              <dt>Methods</dt>
+              <dd>Statistics, probability, linear algebra, calculus, machine learning, data mining, data visualization, web scraping, GIS, database management</dd>
+            </div>
+            <div>
+              <dt>Languages</dt>
+              <dd>Mandarin Chinese (native), English (advanced)</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="footer-inner">
+        <div class="colophon">
+          <p>&copy; <span id="year"></span> Yiqian Zhang</p>
+          <a href="#main">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <script async src="https://www.googletagmanager.com/gtm.js?id=G-2WGW0LG3YE"></script>
     <script>
@@ -9,138 +9,54 @@
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" id="theme-color-meta" content="#fcfbf6" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" id="theme-color-meta" content="#000000" />
     <meta
       name="description"
       content="Yiqian Zhang, Ph.D. student in Biostatistics at The Ohio State University, developing statistical and computational methods for compositional, zero-heavy microbiome data and diversity analysis."
     />
     <title>Yiqian Zhang | Biostatistics Ph.D. Student</title>
     <script>
+      // Only a directory visit starts the intro. Section URLs and the
+      // explicit index.html destination of Enter Homepage go straight in.
+      if (location.pathname.endsWith("/") && !location.hash) {
+        location.replace("./intro/" + location.search);
+      }
+    </script>
+    <link rel="preload" href="personal-assets/hedvig.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
       (() => {
         const root = document.documentElement;
-        const storageKey = "yiqian-theme-override";
-        let preference = "system";
-
         try {
-          const storedPreference = localStorage.getItem(storageKey);
-          if (["light", "dark"].includes(storedPreference)) preference = storedPreference;
-        } catch (_) {
-          /* Keep the system default when storage is unavailable. */
+          if (localStorage.getItem("yiqian-theme-override") === "light") {
+            root.dataset.theme = "light";
+            document.getElementById("theme-color-meta").content = "#f7f5ed";
+          }
+        } catch (_) { /* Theme switching still works for this visit. */ }
+        if (location.hash === "#from-intro") {
+          history.replaceState(history.state, "", location.href.split("#")[0]);
+          if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            root.classList.add("from-intro");
+            const passage = document.createElement("script");
+            passage.src = "intro/passage.js";
+            passage.setAttribute("blocking", "render");
+            document.head.append(passage);
+          }
         }
-
-        const systemPrefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
-        const resolvedTheme = preference === "system" ? (systemPrefersDark ? "dark" : "light") : preference;
-        root.classList.add("js");
-        root.dataset.theme = resolvedTheme;
-        root.dataset.themePreference = preference;
-        root.style.colorScheme = resolvedTheme;
-        document.getElementById("theme-color-meta")?.setAttribute("content", resolvedTheme === "dark" ? "#10212a" : "#fcfbf6");
       })();
     </script>
     <link rel="stylesheet" href="personal-assets/home.css" />
+    <script defer src="personal-assets/home.js"></script>
+    <script defer src="intro/fuzzy.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
-
-    <header class="site-nav" id="site-nav">
-      <div class="nav-inner">
-        <a class="brand" href="#main" aria-label="Yiqian Zhang, home">
-          <svg viewBox="0 0 78 48" fill="currentColor" aria-hidden="true">
-            <path d="M2 7h18l-.4 1.7c-3.8.2-4.8.8-4.1 3.2l4.6 14.6 11.1-13.7c2.3-2.9 1.2-3.8-2.8-4.1l.4-1.7H42l-.4 1.7c-2.4.5-4.4 1.7-6.8 4.6L21 30.1l-1.8 6.7c-.7 2.6.4 3.2 5.4 3.5L24 42H4.1l.5-1.7c4.7-.3 5.8-1 6.5-3.5l2.3-8.4-5.9-16.7C6.7 9.6 5.4 9 1.6 8.7Z"/>
-            <path d="M45.5 7h26l-.2 1.5-31 31.1h11.4c5 0 7.6-2 11.4-9.5h1.8L61.2 42H30.1l.2-1.6 31-31h-8.5c-5.2 0-7.2 1.4-11.5 8.4h-1.8Z"/>
-            <circle cx="72.3" cy="38.5" r="4.1" fill="var(--accent)"/>
-          </svg>
-        </a>
-        <div class="nav-actions">
-          <button class="menu-button" id="menu-button" type="button" aria-label="Open menu" aria-controls="nav-links" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-          <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
-            <a href="#research">Research</a>
-            <a href="#publications">Publications</a>
-            <a href="#education">Education</a>
-            <a href="#awards">Awards</a>
-            <a href="#teaching">Teaching</a>
-            <a href="#service">Service</a>
-            <a href="#skills">Skills</a>
-          </nav>
-          <div class="theme-control">
-            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-                <g class="icon-system">
-                  <circle cx="12" cy="12" r="6.5" />
-                  <path d="M14.5 6a6.5 6.5 0 1 0 2.8 9.8A6.7 6.7 0 0 1 14.5 6Z" fill="currentColor" stroke="none" />
-                  <path d="M12 1.8v1.5m7.2 1.5-1.1 1.1M22.2 12h-1.5" />
-                </g>
-                <g class="icon-light">
-                  <circle cx="12" cy="12" r="4.4" fill="currentColor" stroke="none" />
-                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4" />
-                </g>
-                <path class="icon-dark" d="M20.4 15.1A8.8 8.8 0 0 1 8.9 3.6a9.1 9.1 0 1 0 11.5 11.5Z" fill="currentColor" stroke="none" />
-              </svg>
-            </button>
-            <span class="sr-only" id="theme-status" role="status" aria-live="polite" aria-atomic="true"></span>
-          </div>
-        </div>
-      </div>
-    </header>
-
     <main id="main">
-      <section class="intro" id="research" aria-labelledby="profile-name">
-        <div class="intro-inner" id="hero">
-          <div class="intro-copy">
-            <div class="identity">
-              <img class="portrait" src="personal-assets/headshot.jpg" width="800" height="800" alt="Yiqian Zhang" fetchpriority="high" />
-              <div>
-                <h1 id="profile-name">Yiqian Zhang</h1>
-                <p class="role">Ph.D. Student in Biostatistics</p>
-                <p class="university">The Ohio State University</p>
-              </div>
-            </div>
-            <div class="research-copy">
-              <h2 class="sr-only" id="research-heading">Statistical methods for microbiome data</h2>
-              <p>My research connects compositional data analysis with microbial ecology. I study how to represent microbial abundances when many counts are zero and how to measure diversity within and between communities. I’m particularly interested in the geometry of these measures and in how evolutionary relationships among microbes can inform comparisons across samples.</p>
-            </div>
-            <div class="contact">
-              <address>
-                <a href="mailto:zhang.16383@osu.edu">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
-                  zhang.16383@osu.edu
-                </a>
-                <a href="tel:+12172001608">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 2.8h3.3c.6 0 1.1.4 1.3 1l1.1 4c.2.5 0 1.1-.4 1.5L8 11a15.4 15.4 0 0 0 5 5l1.7-1.9c.4-.4 1-.6 1.5-.4l4 1.1c.6.2 1 .7 1 1.3v3.3c0 1.1-.9 2-2 1.9A18.3 18.3 0 0 1 2.7 4.8c-.1-1.1.8-2 1.9-2Z"/></svg>
-                  +1 (217) 200-1608
-                </a>
-                <span>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
-                  Cockins Hall 332, Columbus, OH
-                </span>
-              </address>
-              <nav class="profile-links" aria-label="Academic and social profiles">
-                <a href="https://scholar.google.com/citations?user=681-YaUAAAAJ&amp;hl=en">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m0 9 12-8 12 8-5 3.4a8 8 0 0 0-14 0Z"/><circle cx="12" cy="16.4" r="6.6"/></svg>
-                  Google Scholar
-                </a>
-                <a href="https://orcid.org/0009-0004-0296-912X">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 1 0 0-24ZM7.4 4.8a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 1 0 0-2.2ZM6.6 8.2h1.6v10.1H6.6Zm4 0h3.6a5.05 5.05 0 1 1 0 10.1h-3.6Zm1.6 1.4V17h1.9a3.7 3.7 0 1 0 0-7.4Z"/></svg>
-                  ORCID
-                </a>
-                <a href="https://www.linkedin.com/in/yiqianzhang1004/">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm3.3 3A1.9 1.9 0 1 0 6.3 7.8 1.9 1.9 0 0 0 6.3 4ZM4.7 9.4h3.2V20H4.7Zm5.4 0h3.1v1.4a3.5 3.5 0 0 1 3.2-1.7c3.4 0 4 2.2 4 5.1V20h-3.3v-5.2c0-1.2 0-2.9-1.8-2.9s-1.9 1.4-1.9 2.8V20h-3.3Z"/></svg>
-                  LinkedIn
-                </a>
-                <a href="https://x.com/zhang_yiqian_" aria-label="X">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2 2h6.3l5.2 7 6-7h2.3l-7.3 8.4L22 22h-6.3l-5.6-7.9L3.3 22H1l8.1-9.4Zm3.2 1.7 11.4 16.6h2.3L7.4 3.7Z"/></svg>
-                </a>
-              </nav>
-            </div>
-          </div>
-          <img class="research-sketch" src="personal-assets/research-notebook.png" width="1510" height="1041" alt="" />
-        </div>
-      </section>
+      <!--
+      From Uiverse.io by WhiteNervosa - https://uiverse.io/WhiteNervosa/wicked-deer-90
+      MIT License, Copyright (c) WhiteNervosa (WhiteNervosa)
+      -->
+      <div class="hero-water fixed inset-0 pointer-events-none" aria-hidden="true"><canvas class="ocean absolute inset-0 w-full h-full"></canvas></div><header id="site-nav" class="site-nav sticky top-0 mx-auto z-10 h-0 w-fit"><nav id="nav-links" class="nav-links flex items-center justify-center" aria-label="Primary navigation"><div class="section-switch"><a class="section-key" href="#publications"><span>Publications</span></a><a class="section-key" href="#education"><span>Education</span></a><a class="section-key" href="#awards"><span>Awards</span></a><a class="section-key" href="#teaching"><span>Teaching</span></a><a class="section-key" href="#service"><span>Service</span></a></div><button hidden="" type="button" class="theme-toggle" aria-label="Switch to light mode"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg></button></nav></header><section id="hero" aria-labelledby="profile-name" class="hero relative"><div class="hero-content"><div class="hero-copy"><h1 id="profile-name"><span class="fuzzy">Yiqian Zhang</span><sup aria-hidden="true">*</sup></h1><p class="hero-bio" id="research">I’m a Ph.D. student in Biostatistics at The Ohio State University. I develop statistical methods for studying microbial communities. My work focuses on compositional data, zero counts, and microbial diversity.</p></div><div class="contact" id="contact" role="group" aria-label="Contact"><img class="portrait rounded-full object-cover" src="personal-assets/headshot.jpg" alt="Yiqian Zhang" width="800" height="800"/><address><a href="mailto:zhang.16383@osu.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"></rect><path d="m3 6 9 7 9-7"></path></svg>zhang.16383@osu.edu</a><a href="tel:+12172001608"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 2.8h3.3c.6 0 1.1.4 1.3 1l1.1 4c.2.5 0 1.1-.4 1.5L8 11a15.4 15.4 0 0 0 5 5l1.7-1.9c.4-.4 1-.6 1.5-.4l4 1.1c.6.2 1 .7 1 1.3v3.3c0 1.1-.9 2-2 1.9A18.3 18.3 0 0 1 2.7 4.8c-.1-1.1.8-2 1.9-2Z"></path></svg>+1 (217) 200-1608</a><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.8"></circle></svg>Cockins Hall 332, Columbus, OH</span></address><nav class="profile-links" aria-label="Academic and social profiles"><a href="https://scholar.google.com/citations?user=681-YaUAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m0 9 12-8 12 8-5 3.4a8 8 0 0 0-14 0Z"></path><circle cx="12" cy="16.4" r="6.6"></circle></svg>Google Scholar</a><a href="https://orcid.org/0009-0004-0296-912X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 0a12 12 0 1 0 0 24 12 12 0 1 0 0-24ZM7.4 4.8a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 1 0 0-2.2ZM6.6 8.2h1.6v10.1H6.6Zm4 0h3.6a5.05 5.05 0 1 1 0 10.1h-3.6Zm1.6 1.4V17h1.9a3.7 3.7 0 1 0 0-7.4Z"></path></svg>ORCID</a><a href="https://www.linkedin.com/in/yiqianzhang1004/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm3.3 3A1.9 1.9 0 1 0 6.3 7.8 1.9 1.9 0 0 0 6.3 4ZM4.7 9.4h3.2V20H4.7Zm5.4 0h3.1v1.4a3.5 3.5 0 0 1 3.2-1.7c3.4 0 4 2.2 4 5.1V20h-3.3v-5.2c0-1.2 0-2.9-1.8-2.9s-1.9 1.4-1.9 2.8V20h-3.3Z"></path></svg>LinkedIn</a><a href="https://x.com/zhang_yiqian_" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2 2h6.3l5.2 7 6-7h2.3l-7.3 8.4L22 22h-6.3l-5.6-7.9L3.3 22H1l8.1-9.4Zm3.2 1.7 11.4 16.6h2.3L7.4 3.7Z"></path></svg></a></nav></div></div></section>
 
       <div class="scholar-content">
         <section class="section" id="publications" aria-labelledby="publications-heading">
@@ -300,176 +216,13 @@
         </section>
       </div>
     </main>
-
     <footer>
       <div class="footer-inner">
-        <p>&copy; <span id="year"></span> Yiqian Zhang</p>
-        <a href="#main">Back to top ↑</a>
+        <div class="colophon">
+          <p>&copy; <span id="year"></span> Yiqian Zhang</p>
+          <a href="#main">Back to top ↑</a>
+        </div>
       </div>
     </footer>
-
-    <script>
-      const siteNav = document.getElementById("site-nav");
-      const menuButton = document.getElementById("menu-button");
-      const navLinks = document.getElementById("nav-links");
-
-      function setMenu(open) {
-        siteNav.classList.toggle("open", open);
-        menuButton.setAttribute("aria-expanded", String(open));
-        menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-      }
-
-      menuButton.addEventListener("click", () => setMenu(!siteNav.classList.contains("open")));
-      document.addEventListener("click", (event) => {
-        if (!menuButton.contains(event.target) && siteNav.classList.contains("open")) setMenu(false);
-      });
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && siteNav.classList.contains("open")) {
-          setMenu(false);
-          menuButton.focus();
-        }
-      });
-      siteNav.addEventListener("focusout", (event) => {
-        if (event.relatedTarget && !siteNav.contains(event.relatedTarget)) setMenu(false);
-      });
-
-      const sections = Array.from(navLinks.querySelectorAll("a"), (link) => ({
-        link,
-        section: document.querySelector(link.hash)
-      })).reverse();
-      let currentLink;
-
-      function highlightSection() {
-        const threshold = siteNav.offsetHeight + 48;
-        const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-        let selected;
-        if (atEnd) {
-          // Short final sections can share the same scroll position.
-          selected = sections.find(({ link, section }) =>
-            link.hash === location.hash && section.getBoundingClientRect().top >= 0
-          ) || sections[0];
-        } else {
-          selected = sections.find(({ section }) => section.getBoundingClientRect().top <= threshold);
-        }
-        if (!selected || selected.link === currentLink) return;
-        currentLink?.removeAttribute("aria-current");
-        currentLink = selected.link;
-        currentLink.setAttribute("aria-current", "location");
-      }
-
-      highlightSection();
-      window.addEventListener("scroll", highlightSection, { passive: true });
-      window.addEventListener("resize", highlightSection);
-      window.addEventListener("hashchange", highlightSection);
-
-      const publicationToolbar = document.getElementById("publication-toolbar");
-      const publicationCount = document.getElementById("publication-count");
-      const publicationButtons = Array.from(document.querySelectorAll("[data-publication-filter]"));
-      const publications = Array.from(document.querySelectorAll(".publication[data-topic]"));
-
-      if (publicationToolbar && publicationCount && publicationButtons.length && publications.length) {
-        publicationToolbar.hidden = false;
-        publicationCount.textContent = `Showing ${publications.length} of ${publications.length} publications`;
-
-        publicationButtons.forEach((button) => {
-          button.addEventListener("click", () => {
-            const selectedTopic = button.dataset.publicationFilter;
-            let visibleCount = 0;
-
-            publicationButtons.forEach((candidate) => {
-              candidate.setAttribute("aria-pressed", String(candidate === button));
-            });
-
-            publications.forEach((publication) => {
-              const visible = selectedTopic === "all" || publication.dataset.topic === selectedTopic;
-              publication.hidden = !visible;
-              if (visible) visibleCount += 1;
-            });
-
-            publicationCount.textContent = `Showing ${visibleCount} of ${publications.length} publications`;
-          });
-        });
-
-        const revealPaper = (hash) => {
-          const heading = document.getElementById(hash.slice(1));
-          if (heading?.closest(".publication")?.hidden) {
-            publicationToolbar.querySelector('[data-publication-filter="all"]').click();
-            return heading;
-          }
-        };
-        window.addEventListener("hashchange", () => revealPaper(location.hash)?.scrollIntoView());
-      }
-
-      (() => {
-        const root = document.documentElement;
-        const themeToggle = document.getElementById("theme-toggle");
-        const themeStatus = document.getElementById("theme-status");
-        const themeColorMeta = document.getElementById("theme-color-meta");
-        const storageKey = "yiqian-theme-override";
-        const allowedThemes = new Set(["system", "light", "dark"]);
-
-        if (!themeToggle) return;
-
-        const systemTheme = window.matchMedia?.("(prefers-color-scheme: dark)");
-        let preference = allowedThemes.has(root.dataset.themePreference) ? root.dataset.themePreference : "system";
-
-        const resolveTheme = (selectedTheme) => {
-          if (selectedTheme !== "system") return selectedTheme;
-          return systemTheme?.matches ? "dark" : "light";
-        };
-
-        const applyTheme = (nextPreference, { persist = false, announce = false } = {}) => {
-          preference = allowedThemes.has(nextPreference) ? nextPreference : "system";
-          const resolvedTheme = resolveTheme(preference);
-
-          root.dataset.themePreference = preference;
-          root.dataset.theme = resolvedTheme;
-          root.style.colorScheme = resolvedTheme;
-          themeToggle.setAttribute("aria-pressed", String(resolvedTheme === "dark"));
-          const switchLabel = resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode";
-          themeToggle.title = preference === "system" ? `Following system appearance · ${switchLabel}` : switchLabel;
-          themeColorMeta?.setAttribute("content", resolvedTheme === "dark" ? "#10212a" : "#fcfbf6");
-
-          if (persist) {
-            try {
-              localStorage.setItem(storageKey, preference);
-            } catch (_) {
-              /* The selection still applies for the current page session. */
-            }
-          }
-
-          if (announce && themeStatus) {
-            themeStatus.textContent = `${resolvedTheme === "dark" ? "Dark" : "Light"} mode enabled.`;
-          }
-        };
-
-        applyTheme(preference);
-
-        themeToggle.addEventListener("click", () => {
-          const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
-          applyTheme(nextTheme, { persist: true, announce: true });
-        });
-
-        const handleSystemThemeChange = () => {
-          if (preference === "system") applyTheme("system", { announce: true });
-        };
-
-        if (typeof systemTheme?.addEventListener === "function") {
-          systemTheme.addEventListener("change", handleSystemThemeChange);
-        } else if (typeof systemTheme?.addListener === "function") {
-          systemTheme.addListener(handleSystemThemeChange);
-        }
-
-        window.addEventListener("storage", (event) => {
-          if (event.key !== storageKey) return;
-          const nextPreference = event.newValue === "light" || event.newValue === "dark"
-            ? event.newValue
-            : "system";
-          applyTheme(nextPreference, { announce: true });
-        });
-      })();
-
-      document.getElementById("year").textContent = new Date().getFullYear();
-    </script>
   </body>
 </html>

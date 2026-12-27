@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#060609">
+  <title>Yiqian Zhang — Biostatistics</title>
+  <meta name="description" content="Yiqian Zhang, Ph.D. student in Biostatistics at The Ohio State University. Explore an interactive interpretation of microbial communities or enter the academic homepage.">
+  <style>
+    @font-face {
+      font-family: Hedvig;
+      src: url(../personal-assets/hedvig.woff2) format("woff2");
+      font-display: swap;
+    }
+    @font-face {
+      font-family: DM;
+      src: url(../personal-assets/dm-sans.woff2) format("woff2");
+      font-weight: 100 1000;
+      font-display: swap;
+    }
+    :root {
+      color-scheme: dark;
+      --x: clamp(24px, 4.8vw, 100px);
+      --y: clamp(22px, 5.4svh, 72px);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: #f7f6f8; background: #060609;
+      font: 400 16px/1.45 DM, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      position: relative; isolation: isolate; overflow: hidden;
+      min-height: 100vh; min-height: 100dvh;
+      display: grid; grid-template-rows: auto 1fr auto;
+      padding: max(var(--y), env(safe-area-inset-top)) max(var(--x), env(safe-area-inset-right))
+               max(var(--y), env(safe-area-inset-bottom)) max(var(--x), env(safe-area-inset-left));
+      background: radial-gradient(ellipse 47% 71% at center, #12101d 0, #09090f 60%, transparent 100%);
+    }
+    h1, p { margin: 0; }
+    [hidden] { display: none !important; }
+    #field {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1;
+      mask-image: linear-gradient(transparent, black 8%, black 92%, transparent),
+        radial-gradient(ellipse max(43vw, 278px) max(39svh, 220px) at 0 0, transparent 82%, black);
+      mask-composite: intersect;
+      mask-size: 100% 100%; mask-position: center; mask-repeat: no-repeat;
+    }
+    main.diving > * { pointer-events: none; }
+    .diving :is(.identity, .glass-radio-group) {
+      opacity: 0; transform: scale(1.045); transition: opacity 75ms ease-out, transform 95ms ease-out;
+    }
+    .diving #field { mask-size: 220% 220%; transition: mask-size 115ms ease-in-out; }
+    .diving .still { transform: scale(5); transition: transform .35s cubic-bezier(.55,0,.95,.6); }
+    .diving::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse closest-corner, #a89cd9, #433c70 34%, #17152c 70%, #090913);
+      opacity: var(--veil, 0);
+    }
+    .still {
+      position: absolute; inset: -12.5%; pointer-events: none;
+      background: url(community.webp) center / contain no-repeat;
+      mix-blend-mode: screen; mask-image: radial-gradient(closest-side, black 74%, transparent);
+    }
+    .stage {
+      position: absolute; width: min(70vw, 100dvh); aspect-ratio: 1;
+      left: 50%; top: 50%; transform: translate(-50%, -50%);
+      cursor: grab; touch-action: none; user-select: none;
+    }
+    .stage:has(.still:not([hidden])) { cursor: auto; touch-action: auto; }
+    .stage:active { cursor: grabbing; }
+    .identity { position: relative; z-index: 1; justify-self: start; }
+    .fuzzy { position: relative; }
+    .fuzzy.fuzzing { -webkit-text-fill-color: transparent; }
+    .fuzzy > canvas { position: absolute; pointer-events: none; user-select: none; }
+    h1 {
+      font: 400 clamp(42px, min(4.9vw, 8.5svh), 98px)/1.08 Hedvig, Georgia, serif;
+      letter-spacing: -.045em; word-spacing: .055em; margin-left: -.045em;
+    }
+    .role {
+      margin-top: clamp(12px, 1.9svh, 23px);
+      font-size: clamp(16px, 1.25vw, 22px); line-height: 1.5; letter-spacing: -.012em;
+    }
+    .role span { display: block; color: #bcbac9; font-size: .94em; }
+
+    /* From Uiverse.io by shivam_7937 - https://uiverse.io/shivam_7937/lucky-bobcat-47
+       MIT License, Copyright (c) shivam_7937 (Shivam ) */
+    .entry-glow {
+      position: relative;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-top: clamp(22px, 3.4svh, 40px);
+    }
+    .entry-glow::before {
+      content: ""; position: absolute; inset: 0;
+      border-radius: .75rem; filter: blur(16px);
+      background-image: linear-gradient(to right, #6366f1, #ec4899, #facc15);
+      opacity: .6; transition: opacity 1s cubic-bezier(.4, 0, .2, 1);
+      pointer-events: none;
+    }
+    .entry-glow:is(:hover, :focus-within)::before { opacity: 1; transition-duration: .2s; }
+    #enter {
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      padding: .75rem 2rem; border-radius: .75rem;
+      font-size: 1rem; line-height: 1.5rem; font-weight: 600;
+      text-decoration: none; touch-action: manipulation;
+      color: #fff; background-color: #111827;
+      transition: all .2s cubic-bezier(.4, 0, .2, 1);
+    }
+    #enter:is(:hover, :focus-visible) {
+      background-color: #1f2937;
+      box-shadow: 0 10px 15px -3px rgb(75 85 99 / 30%), 0 4px 6px -4px rgb(75 85 99 / 30%);
+      transform: translateY(-.125rem);
+    }
+    #enter:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+    #enter svg { margin: .125rem -.25rem 0 .5rem; stroke: currentColor; stroke-width: 2; }
+    #enter path { transition: opacity .15s cubic-bezier(.4, 0, .2, 1), transform .15s cubic-bezier(.4, 0, .2, 1); }
+    #enter path:first-child { opacity: 0; }
+    .entry-glow:is(:hover, :focus-within) #enter path:first-child { opacity: 1; }
+    .entry-glow:is(:hover, :focus-within) #enter path:last-child { transform: translateX(3px); }
+
+    /* From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/slimy-chipmunk-97
+       MIT License, Copyright (c) chase2k25 (chandu.exe) */
+    .glass-radio-group {
+      --bg: rgba(255, 255, 255, .06);
+      --text: #e5e5e5;
+      grid-row: 3; justify-self: end; width: min(324px, 100%); height: 36px;
+      display: flex; position: relative; background: var(--bg);
+      border-radius: 12px; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      box-shadow: inset 1px 1px 4px rgba(255, 255, 255, .2),
+                  inset -1px -1px 6px rgba(0, 0, 0, .3), 0 4px 12px rgba(0, 0, 0, .15);
+      overflow: hidden; font-size: 12px;
+    }
+    .glass-radio-group input {
+      position: absolute; width: 1px; height: 1px; margin: 0;
+      clip-path: inset(50%); overflow: hidden;
+    }
+    .glass-radio-group label {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      min-width: 0; cursor: pointer; font-weight: 600; letter-spacing: .3px;
+      color: var(--text); position: relative; z-index: 2; border-radius: inherit;
+      touch-action: manipulation; user-select: none; transition: color .3s ease-in-out;
+    }
+    .glass-radio-group label:hover { color: white; }
+    .glass-radio-group input:checked + label { color: #11111a; text-shadow: 0 1px 1px #ffffff30; }
+    .glass-radio-group input:focus-visible + label { outline: 2px solid white; outline-offset: -3px; }
+    .glass-glider {
+      position: absolute; top: 0; bottom: 0; left: 0; width: calc(100% / 3);
+      border-radius: inherit; z-index: 1; pointer-events: none;
+      transition: transform .5s cubic-bezier(.37, 1.95, .66, .56),
+                  background .4s ease-in-out, box-shadow .4s ease-in-out;
+    }
+    #community:checked ~ .glass-glider {
+      transform: translateX(0%);
+      background: linear-gradient(135deg, #c0c0c0b5, #e0e0e0);
+      box-shadow: 0 0 18px rgba(192, 192, 192, .5), 0 0 10px rgba(255, 255, 255, .4) inset;
+    }
+    #bacilli:checked ~ .glass-glider {
+      transform: translateX(100%);
+      background: linear-gradient(135deg, #ffd700b5, #ffcc00);
+      box-shadow: 0 0 18px rgba(255, 215, 0, .5), 0 0 10px rgba(255, 235, 150, .4) inset;
+    }
+    #cocci:checked ~ .glass-glider {
+      transform: translateX(200%);
+      background: linear-gradient(135deg, #d0e7ffb5, #a0d8ff);
+      box-shadow: 0 0 18px rgba(160, 216, 255, .5), 0 0 10px rgba(200, 240, 255, .4) inset;
+    }
+
+    @media (max-width: 740px), (pointer: coarse) {
+      .glass-radio-group { width: min(290px, 100%); height: 38px; font-size: 11.5px; }
+    }
+    @media (max-height: 610px) and (min-aspect-ratio: 6/5) {
+      :root { --y: 4.5svh; }
+      .stage { width: min(65vw, 92dvh); }
+      h1 { font-size: clamp(33px, 5vw, 50px); }
+      .role { margin-top: 10px; font-size: 15px; }
+      .entry-glow { margin-top: 18px; }
+    }
+    @media (max-aspect-ratio: 9/10), (max-width: 740px) and (max-aspect-ratio: 6/5) {
+      :root { --x: 6vw; --y: clamp(18px, 4svh, 44px); }
+      main {
+        background: radial-gradient(ellipse 71% 41% at center, #12101d, transparent);
+      }
+      #field { mask-image: linear-gradient(transparent 10%, black 23%, black 85%, transparent); }
+      .stage { width: min(100vw, 81dvh); }
+      h1 { font-size: clamp(36px, min(11vw, 6.8svh), 68px); }
+      .role { margin-top: 10px; font-size: clamp(15px, 1.98svh, 20px); }
+      .entry-glow { margin-top: clamp(16px, 2.75svh, 28px); }
+    }
+    /* Keep the header clear of the centered artwork on small screens. */
+    @media (max-width: 1000px) and (min-aspect-ratio: 2/3) and (max-aspect-ratio: 6/5),
+           (max-height: 650px) and (max-aspect-ratio: 6/5) {
+      :root { --y: clamp(15px, 3svh, 32px); }
+      h1 { font-size: clamp(32px, min(9.5vw, 5.4svh), 54px); }
+      .role { font-size: clamp(14px, 1.8svh, 17px); margin-top: 8px; }
+      .entry-glow { margin-top: clamp(14px, 2svh, 20px); }
+      #enter { padding: .625rem 1.5rem; font-size: .9rem; line-height: 1.35rem; }
+    }
+    @media (max-width: 740px) and (min-aspect-ratio: 6/5) {
+      :root { --x: 3vw; --y: 3.5svh; }
+      h1 { font-size: 5vw; }
+      .role { font-size: 13px; margin-top: 5px; }
+      .entry-glow { margin-top: 12px; }
+      #enter { padding: .55rem 1rem; font-size: .825rem; line-height: 1.3rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #enter, #enter path, .entry-glow::before, .glass-radio-group label, .glass-glider { transition: none; }
+      #enter:is(:hover, :focus-visible) { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <header class="identity">
+      <h1 class="fuzzy">Yiqian Zhang</h1>
+      <p class="role">Ph.D. Student in Biostatistics<span class="fuzzy">The Ohio State University</span></p>
+      <!-- From Uiverse.io by shivam_7937 - https://uiverse.io/shivam_7937/lucky-bobcat-47
+           MIT License, Copyright (c) shivam_7937 (Shivam ) -->
+      <div class="entry-glow">
+        <a id="enter" href="../index.html">Enter homepage
+          <svg aria-hidden="true" viewBox="0 0 10 10" width="10" height="10" fill="none">
+            <path d="M0 5h7"/>
+            <path d="M1 1l4 4-4 4"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+    <div class="stage" id="stage" aria-hidden="true"><div id="still" class="still"></div></div>
+    <!-- From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/slimy-chipmunk-97
+         MIT License, Copyright (c) chase2k25 (chandu.exe) -->
+    <div class="glass-radio-group" id="controls" role="radiogroup" aria-label="Illustrative microbial forms" hidden>
+      <input type="radio" name="illustration" id="community" value="0" checked>
+      <label for="community" title="Mixed microbial community with rod-shaped and spherical cells">Community</label>
+      <input type="radio" name="illustration" id="bacilli" value="1">
+      <label for="bacilli" title="Bacilli — rod-shaped bacteria">Bacilli</label>
+      <input type="radio" name="illustration" id="cocci" value="2">
+      <label for="cocci" title="Cocci — spherical bacteria">Cocci</label>
+      <div class="glass-glider" aria-hidden="true"></div>
+    </div>
+  </main>
+  <script src="passage.js"></script>
+  <script src="field.js"></script>
+  <script src="fuzzy.js"></script>
+</body>
+</html>
