@@ -17,6 +17,10 @@
   --link: #403724; --rule: #a9a28d;
 }
 html { @apply font-serif; background: var(--page); color: var(--ink); scroll-padding-top: var(--nav-space); }
+/* Scale the reading column and its type together on wider displays. */
+@media screen and (min-width: 1024px) {
+  html { font-size: clamp(100%, 81.25% + .3vw, 125%); }
+}
 body { -webkit-font-smoothing: antialiased; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a:hover { color: var(--hover); }
@@ -57,7 +61,7 @@ MIT License, Copyright (c) WhiteNervosa (WhiteNervosa)
   --key-ease: cubic-bezier(.25,.8,.25,1);
   gap: 10px;
   white-space: nowrap;
-  font-size: clamp(16px,1.25vw,18px);
+  font-size: clamp(1rem,1.3vw,1.08rem);
 }
 [data-theme=light] .nav-links {
   --key: rgb(53 57 46 / .05);
@@ -86,7 +90,7 @@ MIT License, Copyright (c) WhiteNervosa (WhiteNervosa)
   color: var(--key-text);
   transition: color 300ms var(--key-ease), background-color 300ms var(--key-ease), box-shadow 300ms var(--key-ease);
   display: flex;
-  height: 36px;
+  height: 2.25rem;
   align-items: center;
   justify-content: center;
   line-height: 1;
@@ -114,7 +118,7 @@ MIT License, Copyright (c) WhiteNervosa (WhiteNervosa)
 .nav-links .section-key:focus-visible { outline-offset: -3px; }
 .theme-toggle {
   display: grid; place-items: center; flex: none;
-  height: 36px; width: 36px; border-radius: 50%; color: var(--key-text);
+  height: 2.25rem; width: 2.25rem; border-radius: 50%; color: var(--key-text);
   background: var(--sheet); border: 1px solid var(--line);
   transition: background-color .25s;
 }
@@ -169,7 +173,7 @@ body { isolation: isolate; }
 .fuzzy.fuzzing { -webkit-text-fill-color: transparent; }
 .fuzzy > canvas { position: absolute; pointer-events: none; user-select: none; }
 .hero-bio {
-  position: relative; font-size: clamp(1.08rem, 1.34vw, 1.25rem);
+  position: relative; font-size: clamp(1.08rem, 1.48vw, 1.25rem);
   max-width: 65ch; margin-top: clamp(14px, 2.4svh, 26px);
   line-height: 1.45; color: var(--body); text-wrap: pretty;
 }
@@ -186,7 +190,7 @@ body { isolation: isolate; }
 .contact {
   display: grid; grid-template-columns: auto auto auto;
   align-items: center; column-gap: clamp(18px,1.9vw,42px);
-  color: var(--body); font-size: clamp(.93rem,1.125vw,1.04rem); line-height: 1.35;
+  color: var(--body); font-size: clamp(.93rem,1.2vw,1.04rem); line-height: 1.35;
 }
 .portrait { width: clamp(74px,6.1vw,103px); aspect-ratio: 1; }
 .contact address, .profile-links {
@@ -202,7 +206,7 @@ body { isolation: isolate; }
 
 /* Academic record */
 .scholar-content, .footer-inner {
-  width: min(69rem, 87%, 100% - 2 * var(--gutter)); margin-inline: auto;
+  width: min(75rem, 87%, 100% - 2 * var(--gutter)); margin-inline: auto;
 }
 .scholar-content {
   display: grid; gap: var(--nav-space);
@@ -215,7 +219,7 @@ body { isolation: isolate; }
 }
 .section h2 {
   width: fit-content;
-  font-weight: 400; font-size: clamp(1.9rem, 2.65vw, 2.4rem);
+  font-weight: 400; font-size: clamp(1.9rem, 2.8vw, 2.35rem);
   line-height: 1.1; letter-spacing: -.025em; text-wrap: balance;
 }
 
@@ -276,6 +280,12 @@ body { isolation: isolate; }
 .section li + li { margin-top: .74rem; }
 .section li::marker { color: var(--mute); font-variant-numeric: tabular-nums; font-size: .88em; }
 .publication-filters { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 18px; }
+@media (min-width: 1024px) {
+  .publication-toolbar { container-type: inline-size; }
+  @container (max-width: 15.5em) {
+    .publication-filters { flex-direction: column; align-items: flex-start; }
+  }
+}
 .publication-filter {
   color: var(--mute); font-size: 1rem; line-height: 1.4;
   border-bottom: 1px solid transparent; padding-block: 3px;
